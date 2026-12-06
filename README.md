@@ -15,6 +15,7 @@
 
 ---
 
+
 ## 2. Limite théorique fondamentale (Systèmes distribués asynchrones)
 
 > **Rappel fondamental :** Dans un système asynchrone, l'absence de réception d'un heartbeat UDP pendant un délai $T$ **ne permet jamais de prouver** si le nœud distant a réellement crashé ou si le réseau subit une coupure/congestion/perte de paquets.
@@ -22,6 +23,7 @@
 > ChaosLab distingue donc `ACTIVE` → `SUSPECT` (défaut `3 000 ms`) → `FAILED` (défaut `5 000 ms`) → `RECOVERING` → `ACTIVE`, et illustre concrètement cette ambiguïté via les scénarios *Arrêt Processus* vs *Perte Réseau* / *Partition*.
 
 ---
+
 
 ## 3. Architecture ChaosLab 2.0 (Mermaid)
 
@@ -132,6 +134,7 @@ java -cp "target\classes" chaoslab.app.NodeMain Node-5
 
 ---
 
+
 ## 7. API REST SOA complète (`/api/*` sur port `8080`)
 
 | Catégorie | Méthode & Route | Description |
@@ -201,6 +204,7 @@ curl http://127.0.0.1:8080/api/nodes
 
 ---
 
+
 ## 10. Notes méthodologiques et limites assumées
 
 1. **Modèle Machine Learning (Isolation Forest) :** Au premier lancement, le modèle démarre en phase d'apprentissage (`LEARNING`) jusqu'à collecter 25 observations réelles (`POST /api/ml/train/real`). Un jeu synthétique explicite (`POST /api/ml/train/demo`) permet de démontrer immédiatement l'inférence et l'évaluation (`Precision`, `Recall`, `F1`), mais ces scores ne reflètent que le benchmark synthétique tant que des incidents réels prolongés n'ont pas été collectés.
@@ -208,6 +212,7 @@ curl http://127.0.0.1:8080/api/nodes
 3. **Sûreté de l'Assistant IA :** L'IA ne déclenche **jamais** d'action critique automatiquement (`stop`, `restart`, `isolate`, etc.) ; toute action passe par une recommandation explicite soumise au bouton humain **« Accepter et exécuter »** ou **« Refuser »**.
 
 ---
+
 
 ## 11. Documentation complémentaire
 

@@ -45,6 +45,8 @@ Ce scénario guidé permet de démontrer en direct toutes les fonctionnalités r
 
 ---
 
+
+
 ## 3. Étape 3 — Machine Learning (Isolation Forest) & Assistant IA avec Contrôle Humain (60 secondes)
 
 1. Ouvrez **Analytics & ML** :
@@ -58,6 +60,7 @@ Ce scénario guidé permet de démontrer en direct toutes les fonctionnalités r
    - Cliquez sur **« ✓ Accepter et exécuter »** : `Node-3` redémarre un véritable processus JVM (`RECOVERING → ACTIVE`) !
 
 ---
+
 
 ## 4. Étape 4 — Ingénierie Chaos avancée, Sécurité & API REST SOA (45 secondes)
 
@@ -74,7 +77,10 @@ Ce scénario guidé permet de démontrer en direct toutes les fonctionnalités r
 
 ---
 
+
 ## Points clés à souligner devant le jury
 - **5 vraies JVM indépendantes** (`NodeMain` pur JDK 17) avec mesures système et pannes réelles.
 - **Zéro donnée fictive** : les graphiques, MTTD/MTTR, scores ML, réponses IA et endpoints REST consomment uniquement l'état réel du `CoordinatorEngine`.
 - **Sécurité & Gouvernance** : TLS/HMAC activables via environnement sans mot de passe codé en dur, et **Human-in-the-Loop** obligatoire sur l'assistant IA.
+
+
