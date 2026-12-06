@@ -1,0 +1,10 @@
+# Modele de configuration securite ChaosLab 2.0
+# Les valeurs reelles doivent etre transmises via variables d'environnement ou -D props.
+chaoslab.tls.enabled=false
+chaoslab.tls.clientAuth=false
+chaoslab.keystore.path=certs/chaoslab-keystore.p12
+chaoslab.keystore.type=PKCS12
+chaoslab.truststore.path=certs/chaoslab-truststore.p12
+chaoslab.truststore.type=PKCS12
+chaoslab.udp.hmac.enabled=false
+chaoslab.udp.antiReplayWindowMs=30000

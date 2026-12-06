@@ -1,0 +1,174 @@
+services:
+  coordinator:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.coordinator
+    container_name: chaoslab-coordinator
+    ports:
+      - "9876:9876/udp"
+      - "1099:1099"
+      - "61616:61616"
+      - "8080:8080"
+    environment:
+      CHAOSLAB_COORDINATOR_HOST: coordinator
+      CHAOSLAB_UDP_BIND_HOST: 0.0.0.0
+      CHAOSLAB_UDP_PORT: 9876
+      CHAOSLAB_RMI_HOST: ${CHAOSLAB_RMI_HOST:-127.0.0.1}
+      CHAOSLAB_RMI_PORT: 1099
+      CHAOSLAB_JMS_BIND_URL: tcp://0.0.0.0:61616
+      CHAOSLAB_JMS_URL: tcp://127.0.0.1:61616
+      CHAOSLAB_REST_PORT: 8080
+      CHAOSLAB_DB_PATH: /app/data/chaoslab.db
+      CHAOSLAB_MODELS_DIR: /app/data/models
+      CHAOSLAB_NODE_1_HOST: node-1
+      CHAOSLAB_NODE_2_HOST: node-2
+      CHAOSLAB_NODE_3_HOST: node-3
+      CHAOSLAB_NODE_4_HOST: node-4
+      CHAOSLAB_NODE_5_HOST: node-5
+      CHAOSLAB_HMAC_ENABLED: ${CHAOSLAB_HMAC_ENABLED:-false}
+      CHAOSLAB_HMAC_SECRET: ${CHAOSLAB_HMAC_SECRET:-}
+      CHAOSLAB_TLS_ENABLED: ${CHAOSLAB_TLS_ENABLED:-false}
+      CHAOSLAB_KEYSTORE_PATH: ${CHAOSLAB_KEYSTORE_PATH:-/app/certs/chaoslab-keystore.p12}
+      CHAOSLAB_KEYSTORE_PASSWORD: ${CHAOSLAB_KEYSTORE_PASSWORD:-}
+      CHAOSLAB_TRUSTSTORE_PATH: ${CHAOSLAB_TRUSTSTORE_PATH:-/app/certs/chaoslab-truststore.p12}
+      CHAOSLAB_TRUSTSTORE_PASSWORD: ${CHAOSLAB_TRUSTSTORE_PASSWORD:-}
+      CHAOSLAB_AI_API_KEY: ${CHAOSLAB_AI_API_KEY:-}
+      CHAOSLAB_AI_API_URL: ${CHAOSLAB_AI_API_URL:-https://api.openai.com/v1/chat/completions}
+      CHAOSLAB_AI_MODEL: ${CHAOSLAB_AI_MODEL:-gpt-4o-mini}
+    volumes:
+      - chaoslab-data:/app/data
+      - ./certs:/app/certs:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chaoslab-net
+
+  node-1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.node
+    container_name: chaoslab-node-1
+    command: ["Node-1", "1000", "coordinator", "9876"]
+    environment:
+      CHAOSLAB_COORDINATOR_HOST: coordinator
+      CHAOSLAB_NODE_CONTROL_BIND_HOST: 0.0.0.0
+      CHAOSLAB_HMAC_ENABLED: ${CHAOSLAB_HMAC_ENABLED:-false}
+      CHAOSLAB_HMAC_SECRET: ${CHAOSLAB_HMAC_SECRET:-}
+      CHAOSLAB_TLS_ENABLED: ${CHAOSLAB_TLS_ENABLED:-false}
+      CHAOSLAB_KEYSTORE_PATH: ${CHAOSLAB_KEYSTORE_PATH:-/app/certs/chaoslab-keystore.p12}
+      CHAOSLAB_KEYSTORE_PASSWORD: ${CHAOSLAB_KEYSTORE_PASSWORD:-}
+      CHAOSLAB_TRUSTSTORE_PATH: ${CHAOSLAB_TRUSTSTORE_PATH:-/app/certs/chaoslab-truststore.p12}
+      CHAOSLAB_TRUSTSTORE_PASSWORD: ${CHAOSLAB_TRUSTSTORE_PASSWORD:-}
+    volumes:
+      - ./certs:/app/certs:ro
+    depends_on:
+      coordinator:
+        condition: service_healthy
+    networks:
+      - chaoslab-net
+
+  node-2:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.node
+    container_name: chaoslab-node-2
+    command: ["Node-2", "1000", "coordinator", "9876"]
+    environment:
+      CHAOSLAB_COORDINATOR_HOST: coordinator
+      CHAOSLAB_NODE_CONTROL_BIND_HOST: 0.0.0.0
+      CHAOSLAB_HMAC_ENABLED: ${CHAOSLAB_HMAC_ENABLED:-false}
+      CHAOSLAB_HMAC_SECRET: ${CHAOSLAB_HMAC_SECRET:-}
+      CHAOSLAB_TLS_ENABLED: ${CHAOSLAB_TLS_ENABLED:-false}
+      CHAOSLAB_KEYSTORE_PATH: ${CHAOSLAB_KEYSTORE_PATH:-/app/certs/chaoslab-keystore.p12}
+      CHAOSLAB_KEYSTORE_PASSWORD: ${CHAOSLAB_KEYSTORE_PASSWORD:-}
+      CHAOSLAB_TRUSTSTORE_PATH: ${CHAOSLAB_TRUSTSTORE_PATH:-/app/certs/chaoslab-truststore.p12}
+      CHAOSLAB_TRUSTSTORE_PASSWORD: ${CHAOSLAB_TRUSTSTORE_PASSWORD:-}
+    volumes:
+      - ./certs:/app/certs:ro
+    depends_on:
+      coordinator:
+        condition: service_healthy
+    networks:
+      - chaoslab-net
+
+  node-3:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.node
+    container_name: chaoslab-node-3
+    command: ["Node-3", "1000", "coordinator", "9876"]
+    environment:
+      CHAOSLAB_COORDINATOR_HOST: coordinator
+      CHAOSLAB_NODE_CONTROL_BIND_HOST: 0.0.0.0
+      CHAOSLAB_HMAC_ENABLED: ${CHAOSLAB_HMAC_ENABLED:-false}
+      CHAOSLAB_HMAC_SECRET: ${CHAOSLAB_HMAC_SECRET:-}
+      CHAOSLAB_TLS_ENABLED: ${CHAOSLAB_TLS_ENABLED:-false}
+      CHAOSLAB_KEYSTORE_PATH: ${CHAOSLAB_KEYSTORE_PATH:-/app/certs/chaoslab-keystore.p12}
+      CHAOSLAB_KEYSTORE_PASSWORD: ${CHAOSLAB_KEYSTORE_PASSWORD:-}
+      CHAOSLAB_TRUSTSTORE_PATH: ${CHAOSLAB_TRUSTSTORE_PATH:-/app/certs/chaoslab-truststore.p12}
+      CHAOSLAB_TRUSTSTORE_PASSWORD: ${CHAOSLAB_TRUSTSTORE_PASSWORD:-}
+    volumes:
+      - ./certs:/app/certs:ro
+    depends_on:
+      coordinator:
+        condition: service_healthy
+    networks:
+      - chaoslab-net
+
+  node-4:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.node
+    container_name: chaoslab-node-4
+    command: ["Node-4", "1000", "coordinator", "9876"]
+    environment:
+      CHAOSLAB_COORDINATOR_HOST: coordinator
+      CHAOSLAB_NODE_CONTROL_BIND_HOST: 0.0.0.0
+      CHAOSLAB_HMAC_ENABLED: ${CHAOSLAB_HMAC_ENABLED:-false}
+      CHAOSLAB_HMAC_SECRET: ${CHAOSLAB_HMAC_SECRET:-}
+      CHAOSLAB_TLS_ENABLED: ${CHAOSLAB_TLS_ENABLED:-false}
+      CHAOSLAB_KEYSTORE_PATH: ${CHAOSLAB_KEYSTORE_PATH:-/app/certs/chaoslab-keystore.p12}
+      CHAOSLAB_KEYSTORE_PASSWORD: ${CHAOSLAB_KEYSTORE_PASSWORD:-}
+      CHAOSLAB_TRUSTSTORE_PATH: ${CHAOSLAB_TRUSTSTORE_PATH:-/app/certs/chaoslab-truststore.p12}
+      CHAOSLAB_TRUSTSTORE_PASSWORD: ${CHAOSLAB_TRUSTSTORE_PASSWORD:-}
+    volumes:
+      - ./certs:/app/certs:ro
+    depends_on:
+      coordinator:
+        condition: service_healthy
+    networks:
+      - chaoslab-net
+
+  node-5:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.node
+    container_name: chaoslab-node-5
+    command: ["Node-5", "1000", "coordinator", "9876"]
+    environment:
+      CHAOSLAB_COORDINATOR_HOST: coordinator
+      CHAOSLAB_NODE_CONTROL_BIND_HOST: 0.0.0.0
+      CHAOSLAB_HMAC_ENABLED: ${CHAOSLAB_HMAC_ENABLED:-false}
+      CHAOSLAB_HMAC_SECRET: ${CHAOSLAB_HMAC_SECRET:-}
+      CHAOSLAB_TLS_ENABLED: ${CHAOSLAB_TLS_ENABLED:-false}
+      CHAOSLAB_KEYSTORE_PATH: ${CHAOSLAB_KEYSTORE_PATH:-/app/certs/chaoslab-keystore.p12}
+      CHAOSLAB_KEYSTORE_PASSWORD: ${CHAOSLAB_KEYSTORE_PASSWORD:-}
+      CHAOSLAB_TRUSTSTORE_PATH: ${CHAOSLAB_TRUSTSTORE_PATH:-/app/certs/chaoslab-truststore.p12}
+      CHAOSLAB_TRUSTSTORE_PASSWORD: ${CHAOSLAB_TRUSTSTORE_PASSWORD:-}
+    volumes:
+      - ./certs:/app/certs:ro
+    depends_on:
+      coordinator:
+        condition: service_healthy
+    networks:
+      - chaoslab-net
+
+volumes:
+  chaoslab-data:
+
+networks:
+  chaoslab-net:
+    driver: bridge

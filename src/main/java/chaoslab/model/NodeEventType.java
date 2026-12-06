@@ -1,0 +1,26 @@
+package chaoslab.model;
+
+/**
+ * Types d'événements distribués émis par le coordinateur et publiés sur le Topic JMS.
+ */
+public enum NodeEventType {
+    NODE_STARTED,
+    NODE_SUSPECT,
+    NODE_FAILED,
+    NODE_RECOVERED,
+    NODE_RECOVERING,
+    NODE_STOPPED,
+    NETWORK_PARTITIONED,
+    NETWORK_RESTORED,
+    SIMULATION_STARTED,
+    SIMULATION_STOPPED,
+    ANOMALY_DETECTED,
+    TASK_CREATED,
+    TASK_ASSIGNED,
+    TASK_COMPLETED,
+    TASK_FAILED,
+    TASK_REASSIGNED,
+    AI_RECOMMENDATION,
+    CHAOS_EXPERIMENT_STARTED,
+    CHAOS_EXPERIMENT_STOPPED
+}

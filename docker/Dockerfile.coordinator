@@ -1,0 +1,16 @@
+# Multi-stage build pour le Coordinateur ChaosLab 2.0 (UDP + RMI + JMS + REST + SQLite + Smile ML)
+FROM maven:3.9.9-eclipse-temurin-17 AS builder
+WORKDIR /build
+COPY pom.xml .
+COPY src ./src
+RUN mvn -q -DskipTests compile dependency:copy-dependencies -DoutputDirectory=target/lib
+
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app/data /app/certs
+COPY --from=builder /build/target/classes /app/classes
+COPY --from=builder /build/target/lib /app/lib
+
+EXPOSE 9876/udp 1099 61616 8080
+ENTRYPOINT ["java", "-cp", "/app/classes:/app/lib/*", "chaoslab.app.CoordinatorMain"]
